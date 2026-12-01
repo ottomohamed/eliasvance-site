@@ -1,6 +1,6 @@
 import os, json, html
 OUT='.'
-SITE='https://eliasvance.vercel.app'
+SITE='https://www.mejorpuja.com'
 IMG=lambda i,s=600: f'https://m.media-amazon.com/images/I/{i}._SL{s}_.jpg'
 PHOTO='https://m.media-amazon.com/images/S/amzn-author-media-prod/ov76loelnhqmgj3sops4312srh._SY600_.jpg'
 AMZ_AUTHOR='https://www.amazon.com/author/eliasvance.mercadream1977'
