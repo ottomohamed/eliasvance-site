@@ -61,10 +61,12 @@ B=[
  "How entrepreneurs can use AI agents, automation and intelligent workflows to do the work once handled by entire departments."),
 ]
 def e(s): return html.escape(s, quote=True)
+FORM='<form class="signup" action="https://app.kit.com/forms/10266554/subscriptions" method="post" onsubmit="return evSub(this)"><input type="email" name="email_address" placeholder="Your email address" required aria-label="Email address"><button class="btn" type="submit">Send me the free story</button><p class="fine">Free. No spam. Unsubscribe any time.</p><p class="ok" hidden>Almost there! Check your inbox and click the confirmation link to get your story.</p></form>'
+JS="<script>function evSub(f){var b=f.querySelector('button');b.disabled=true;fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;f.querySelector('.ok').hidden=false;f.querySelector('input').hidden=true;b.hidden=true;}).catch(function(){f.onsubmit=null;f.submit();});return false;}</script>"
 CSS=open('tools/style.css').read()
 def page(title, desc, body, path, img=PHOTO, depth=0):
     pre='../'*depth
-    nav=f'''<header class="top"><a class="brand" href="{pre or './'}">Elias Vance</a><nav><a href="{pre}#novels">Novels</a><a href="{pre}#other">Nonfiction</a><a href="{pre}#about">About</a><a href="{pre}#follow">Follow</a></nav></header>'''
+    nav=f'''<header class="top"><a class="brand" href="{pre or './'}">Elias Vance</a><nav><a href="{pre}#novels">Novels</a><a href="{pre}#other">Nonfiction</a><a href="{pre}#about">About</a><a href="{pre}free-story/">Free story</a></nav></header>'''
     foot=f'''<footer><p>&copy; 2026 Elias Vance</p><p class="links">{' '.join(f'<a href="{u}" rel="me noopener" target="_blank">{n}</a>' for n,u in LINKS)}</p></footer>'''
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}{path}">
@@ -87,9 +89,9 @@ body=f'''<section class="hero"><div class="hero-in"><div class="hero-txt"><p cla
 <section id="about" class="about wrap"><img src="{PHOTO}" alt="Elias Vance, author photo"><div><h2>About Elias</h2>
 <p>Elias Vance writes novels about the moments when ordinary lives collide with history, power, and the people we thought we knew.</p>
 <p>His books range from historical fiction (<em>Eva Braun</em>, <em>Polisario</em>, <em>The Ring and the Ledger</em>) and near-future thrillers (<em>2030</em>, <em>The New Homeland</em>) to romantic suspense (<em>DECODED</em>) and dark, character-driven stories of love and secrets (<em>A Letter from a Stranger</em>, <em>The Flower Seller</em>). Whatever the setting, his stories return to the same questions: what we owe the people we love, and what we are willing to hide from them.</p></div></section>
-<section id="follow" class="follow"><div class="wrap"><h2>Never miss a new book</h2><p>Follow Elias on Amazon or BookBub and you’ll be notified when a new novel comes out or a book goes on sale.</p>
+<section id="follow" class="follow"><div class="wrap gift"><img src="gift/come-home-7k2q/come_home_cover.jpg" alt="Come Home, a free Eva Braun story"><div><h2>Get a free story</h2><p><em>Come Home</em>: Munich, May 1945. Eva Braun’s sister waits for news from Berlin. A short story you won’t find anywhere else, free when you join my readers’ list. You’ll also hear first about new novels and sales.</p>{FORM}</div></div><div class="wrap"><p style="margin-top:36px">Or follow Elias here:</p>
 <p class="pills">{''.join(f'<a href="{u}" target="_blank" rel="me noopener">{n}</a>' for n,u in LINKS)}</p></div></section>
-<script type="application/ld+json">{json.dumps(schema)}</script>'''
+<script type="application/ld+json">{json.dumps(schema)}</script>{JS}'''
 os.makedirs(OUT,exist_ok=True)
 open(f'{OUT}/index.html','w').write(page('Elias Vance – Novelist | Official Website','Official website of novelist Elias Vance: historical fiction, psychological thrillers, romantic suspense and near-future novels. Eva Braun, 2030, A Letter from a Stranger and more.',body,'/'))
 open(f'{OUT}/style.css','w').write(CSS)
@@ -103,12 +105,16 @@ for b in B:
     body=f'''<article class="book wrap"><div class="cover"><img src="{IMG(img,1000)}" alt="{e(t)} by Elias Vance, book cover"></div><div class="info">
 <span class="genre">{e(genre)}</span><h1>{e(t)}</h1>{f'<p class="sub">{e(sub)}</p>' if sub else ''}<p class="hook">{e(hook)}</p><p>{e(blurb)}</p>
 <p><a class="btn" href="https://www.amazon.com/dp/{asin}" target="_blank" rel="noopener">Read on Kindle</a> <span class="note">Free with Kindle Unlimited. Other formats on Amazon.</span></p>{ex}
-<p class="intl">Amazon in your country: {' '.join(f'<a href="https://www.amazon.{d}/dp/{asin}" target="_blank" rel="noopener">{d.upper()}</a>' for d in ['co.uk','de','fr','es','it','ca','com.au'])}</p></div></article>
+<div class="mini-gift"><strong>Free story:</strong> join my readers\u2019 list and get <em>Come Home</em>, an Eva Braun story. {FORM}</div><p class="intl">Amazon in your country: {' '.join(f'<a href="https://www.amazon.{d}/dp/{asin}" target="_blank" rel="noopener">{d.upper()}</a>' for d in ['co.uk','de','fr','es','it','ca','com.au'])}</p></div></article>
 <section class="wrap more"><h2>More by Elias Vance</h2><div class="grid">{''.join(card(x).replace('href="books/','href="../') for x in others)}</div></section>
-<script type="application/ld+json">{json.dumps(sch)}</script>'''
+<script type="application/ld+json">{json.dumps(sch)}</script>{JS}'''
     os.makedirs(f'{OUT}/books/{slug}',exist_ok=True)
     open(f'{OUT}/books/{slug}/index.html','w').write(page(f'{full} – Elias Vance',f'{hook} {blurb}'[:300],body,f'/books/{slug}/',IMG(img,1000),depth=2))
     urls.append(f'/books/{slug}/')
+os.makedirs(f'{OUT}/free-story',exist_ok=True)
+fb=f'''<article class="book wrap"><div class="cover"><img src="../gift/come-home-7k2q/come_home_cover.jpg" alt="Come Home, a free Eva Braun story by Elias Vance"></div><div class="info"><span class="genre">Free short story</span><h1>Come Home</h1><p class="sub">An Eva Braun Story</p><p class="hook">Munich, May 1945. The radio says it is over. Gretl is still waiting for her sister.</p><p>Eva Braun never came home. But her sister never stopped asking her to. A quiet, haunting companion to <a href="../books/eva-braun/">Eva Braun: The Beauty and the Beast</a>, free when you join my readers\u2019 list.</p>{FORM}</div></article>{JS}'''
+open(f'{OUT}/free-story/index.html','w').write(page('Come Home: a free Eva Braun story \u2013 Elias Vance','Get Come Home, a free short story about Eva Braun\u2019s sister in Munich, May 1945, when you join Elias Vance\u2019s readers\u2019 list.',fb,'/free-story/',depth=1))
+urls.append('/free-story/')
 open(f'{OUT}/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls)+'</urlset>')
 open(f'{OUT}/robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: /gift/\nSitemap: {SITE}/sitemap.xml\n')
 open(f'{OUT}/404.html','w').write(page('Page not found – Elias Vance','Page not found','<section class="wrap" style="padding:120px 0"><h1>That page has gone missing.</h1><p><a class="btn" href="/">Back to the books</a></p></section>','/404'))
