@@ -4,7 +4,7 @@ SITE='https://www.mejorpuja.com'
 IMG=lambda i,s=600: f'https://m.media-amazon.com/images/I/{i}._SL{s}_.jpg'
 PHOTO='https://m.media-amazon.com/images/S/amzn-author-media-prod/ov76loelnhqmgj3sops4312srh._SY600_.jpg'
 AMZ_AUTHOR='https://www.amazon.com/author/eliasvance.mercadream1977'
-LINKS=[('Amazon',AMZ_AUTHOR),('Goodreads','https://www.goodreads.com/author/show/74191379.Elias_Vance'),('StoryGraph','https://app.thestorygraph.com/authors/95c194b2-7db1-4649-b9a6-10225fd33ee9'),('BookBub','https://www.bookbub.com/search/authors?search=Elias%20Vance')]
+LINKS=[('Amazon',AMZ_AUTHOR),('Goodreads','https://www.goodreads.com/author/show/74191379.Elias_Vance'),('StoryGraph','https://app.thestorygraph.com/authors/95c194b2-7db1-4649-b9a6-10225fd33ee9'),('BookBub','https://www.bookbub.com/search/authors?search=Elias%20Vance'),('X','https://x.com/EliasVanceBooks')]
 B=[
 # slug, title, subtitle, asin, img, genre, cat, hook, extra
 ('eva-braun','Eva Braun','The Beauty and the Beast: A Love Story in the Shadow of Hitler','B0HQQGPH95','81HgFx+pcGL','Historical fiction','novel',
