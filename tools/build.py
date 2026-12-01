@@ -110,6 +110,6 @@ for b in B:
     open(f'{OUT}/books/{slug}/index.html','w').write(page(f'{full} – Elias Vance',f'{hook} {blurb}'[:300],body,f'/books/{slug}/',IMG(img,1000),depth=2))
     urls.append(f'/books/{slug}/')
 open(f'{OUT}/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls)+'</urlset>')
-open(f'{OUT}/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
+open(f'{OUT}/robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: /gift/\nSitemap: {SITE}/sitemap.xml\n')
 open(f'{OUT}/404.html','w').write(page('Page not found – Elias Vance','Page not found','<section class="wrap" style="padding:120px 0"><h1>That page has gone missing.</h1><p><a class="btn" href="/">Back to the books</a></p></section>','/404'))
 print(len(urls))
