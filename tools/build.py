@@ -114,7 +114,7 @@ for b in B:
     urls.append(f'/books/{slug}/')
 os.makedirs(f'{OUT}/free-story',exist_ok=True)
 fb=f'''<article class="book wrap"><div class="cover"><img src="../gift/come-home-7k2q/come_home_cover.jpg" alt="Come Home, a free Eva Braun story by Elias Vance"></div><div class="info"><span class="genre">Free short story</span><h1>Come Home</h1><p class="sub">An Eva Braun Story</p><p class="hook">Munich, May 1945. The radio says it is over. Gretl is still waiting for her sister.</p><p>Eva Braun never came home. But her sister never stopped asking her to. A quiet, haunting companion to <a href="../books/eva-braun/">Eva Braun: The Beauty and the Beast</a>, free when you join my readers\u2019 list.</p>{FORM}</div></article>{JS}'''
-open(f'{OUT}/free-story/index.html','w').write(page('Come Home: a free Eva Braun story \u2013 Elias Vance','Get Come Home, a free short story about Eva Braun\u2019s sister in Munich, May 1945, when you join Elias Vance\u2019s readers\u2019 list.',fb,'/free-story/',depth=1))
+open(f'{OUT}/free-story/index.html','w').write(page('Come Home: a free Eva Braun story \u2013 Elias Vance','Get Come Home, a free short story about Eva Braun\u2019s sister in Munich, May 1945, when you join Elias Vance\u2019s readers\u2019 list.',fb,'/free-story/',img=SITE+'/come-home-cover.jpg',depth=1))
 urls.append('/free-story/')
 open(f'{OUT}/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls)+'</urlset>')
 open(f'{OUT}/robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: /gift/\nSitemap: {SITE}/sitemap.xml\n')
