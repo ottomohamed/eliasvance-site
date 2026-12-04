@@ -84,6 +84,7 @@ schema={"@context":"https://schema.org","@type":"Person","name":"Elias Vance","u
 body=f'''<section class="hero"><div class="hero-in"><div class="hero-txt"><p class="eyebrow">Novelist</p><h1>Stories where ordinary lives collide with history, power, and the people we thought we knew.</h1>
 <p class="lede">{len(B)} books across historical fiction, thrillers, romantic suspense and the near future.</p><p><a class="btn" href="#novels">Explore the novels</a> <a class="btn ghost" href="{AMZ_AUTHOR}" target="_blank" rel="noopener">Follow on Amazon</a></p></div>
 <a class="hero-book" href="books/{feat[0]}/"><img src="{IMG(feat[4],800)}" alt="{e(feat[1])} by Elias Vance"><span>Featured: {e(feat[1])}</span></a></div></section>
+<section class="wrap strip"><div class="strip-in"><img src="gift/come-home-7k2q/come_home_cover.jpg" alt="Come Home, a free Eva Braun story"><div><strong>Free story: <em>Come Home</em></strong><p>Munich, May 1945. Eva Braun’s sister waits for news from Berlin. Yours free when you join my readers’ list.</p>{FORM}</div></div></section>
 <section id="novels" class="wrap"><h2>Novels</h2><div class="grid">{''.join(card(b) for b in novels)}</div></section>
 <section id="other" class="wrap"><h2>Nonfiction &amp; ideas</h2><div class="grid">{''.join(card(b) for b in other)}</div></section>
 <section id="about" class="about wrap"><img src="{PHOTO}" alt="Elias Vance, author photo"><div><h2>About Elias</h2>
