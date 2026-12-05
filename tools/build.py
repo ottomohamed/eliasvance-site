@@ -44,7 +44,7 @@ B=[
  "They didn’t steal the land. They stole the spring.",
  "Spring 1985, the Tindouf desert. Seven-year-old Said celebrates a feast with his family on the last day of joy they will know for years. A novel of the camps, and of a childhood taken.",
  ('Also in Spanish','B0GZSL23V8')),
-('seven-buttons','Seven Buttons','The Art of Reclaiming Your Soul in 70 Days','B0GX33SRJY','71jUrp58ahL','Personal growth','other',
+('seven-buttons','Seven Buttons','The Art of Reclaiming Your Soul in 70 Days','B0GX33SRJY','71jUrp58ahL','Novel · personal growth','other',
  "Control is a choice. But are you ready for the price?",
  "Mark has lived eleven years as a shadow: a husband who has lost his voice, a target at work. Seventy days, seven buttons, and one chance to become someone he recognizes."),
 ('the-rich-husband-and-the-poor-husband','The Rich Husband and the Poor Husband','A Duality Study on Marriage, Wealth, and Emotional Poverty','B0GXKC4DYS','81gywn0-MrL','Relationships','other',
@@ -67,7 +67,7 @@ CSS=open('tools/style.css').read()
 OG_DEFAULT=SITE+'/og-default.jpg'
 def page(title, desc, body, path, img=OG_DEFAULT, depth=0):
     pre='../'*depth
-    nav=f'''<header class="top"><a class="brand" href="{pre or './'}">Elias Vance</a><nav><a href="{pre}#novels">Novels</a><a href="{pre}#other">Nonfiction</a><a href="{pre}#about">About</a><a href="{pre}free-story/">Free story</a></nav></header>'''
+    nav=f'''<header class="top"><a class="brand" href="{pre or './'}">Elias Vance</a><nav><a href="{pre}#novels">Novels</a><a href="{pre}#other">Novels with a lesson</a><a href="{pre}#about">About</a><a href="{pre}free-story/">Free story</a></nav></header>'''
     foot=f'''<footer><p>&copy; 2026 Elias Vance</p><p class="links">{' '.join(f'<a href="{u}" rel="me noopener" target="_blank">{n}</a>' for n,u in LINKS)}</p></footer>'''
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}{path}">
@@ -87,7 +87,7 @@ body=f'''<section class="hero"><div class="hero-in"><div class="hero-txt"><p cla
 <a class="hero-book" href="books/{feat[0]}/"><img src="{IMG(feat[4],800)}" alt="{e(feat[1])} by Elias Vance"><span>Featured: {e(feat[1])}</span></a></div></section>
 <section class="wrap strip"><div class="strip-in"><img src="gift/come-home-7k2q/come_home_cover.jpg" alt="Come Home, a free Eva Braun story"><div><strong>Free story: <em>Come Home</em></strong><p>Munich, May 1945. Eva Braun’s sister waits for news from Berlin. Yours free when you join my readers’ list.</p>{FORM}</div></div></section>
 <section id="novels" class="wrap"><h2>Novels</h2><div class="grid">{''.join(card(b) for b in novels)}</div></section>
-<section id="other" class="wrap"><h2>Nonfiction &amp; ideas</h2><div class="grid">{''.join(card(b) for b in other)}</div></section>
+<section id="other" class="wrap"><h2>Novels with a lesson</h2><p class="sublede">Stories that carry a method inside them: you follow the characters, and come away with tools for your own life.</p><div class="grid">{''.join(card(b) for b in other)}</div></section>
 <section id="about" class="about wrap"><img src="{PHOTO}" alt="Elias Vance, author photo"><div><h2>About Elias</h2>
 <p>Elias Vance writes novels about the moments when ordinary lives collide with history, power, and the people we thought we knew.</p>
 <p>His books range from historical fiction (<em>Eva Braun</em>, <em>Polisario</em>, <em>The Ring and the Ledger</em>) and near-future thrillers (<em>2030</em>, <em>The New Homeland</em>) to romantic suspense (<em>DECODED</em>) and dark, character-driven stories of love and secrets (<em>A Letter from a Stranger</em>, <em>The Flower Seller</em>). Whatever the setting, his stories return to the same questions: what we owe the people we love, and what we are willing to hide from them.</p></div></section>
