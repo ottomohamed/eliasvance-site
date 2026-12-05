@@ -47,7 +47,7 @@ B=[
 ('seven-buttons','Seven Buttons','The Art of Reclaiming Your Soul in 70 Days','B0GX33SRJY','71jUrp58ahL','Novel · personal growth','other',
  "Control is a choice. But are you ready for the price?",
  "Mark has lived eleven years as a shadow: a husband who has lost his voice, a target at work. Seventy days, seven buttons, and one chance to become someone he recognizes."),
-('the-rich-husband-and-the-poor-husband','The Rich Husband and the Poor Husband','A Duality Study on Marriage, Wealth, and Emotional Poverty','B0GXKC4DYS','81gywn0-MrL','Relationships','other',
+('the-rich-husband-and-the-poor-husband','The Rich Husband and the Poor Husband','A Duality Study on Marriage, Wealth, and Emotional Poverty','B0GXKC4DYS','81gywn0-MrL','Novel in stories · marriage','other',
  "This book will not help you. There are no lessons here.",
  "Not a self-help guide, but a walk through the silent hallways of modern marriage, where money and emotional poverty live side by side."),
 ('the-rules-of-nostradamus','The Rules of Nostradamus','The Book of Rules and Symbols in the Prophecies','B0HQG49L5C','911oB4z+XEL','History & mystery','other',
