@@ -49,7 +49,7 @@ B=[
  "Mark has lived eleven years as a shadow: a husband who has lost his voice, a target at work. Seventy days, seven buttons, and one chance to become someone he recognizes."),
 ('the-rich-husband-and-the-poor-husband','The Rich Husband and the Poor Husband','A Duality Study on Marriage, Wealth, and Emotional Poverty','B0GXKC4DYS','81gywn0-MrL','Novel in stories · marriage','other',
  "This book will not help you. There are no lessons here.",
- "Not a self-help guide, but a walk through the silent hallways of modern marriage, where money and emotional poverty live side by side."),
+ "Kids don\u2019t remember how much money their parents made. They remember whether dinner was loud or silent. Ten couples, from a fifteen-million-dollar house where nobody laughs to a pizza place where one marriage finds its way, and the children watching all of them. A novel in ten stories about the other inheritance: not what parents earn, but how they treat each other."),
 ('the-rules-of-nostradamus','The Rules of Nostradamus','The Book of Rules and Symbols in the Prophecies','B0HQG49L5C','911oB4z+XEL','History & mystery','other',
  "What if the greatest mystery of Nostradamus was never about predicting the future?",
  "An exploration of the rules and symbols hidden in the prophecies of the famous French seer, and what they say about the forces that shape history."),
