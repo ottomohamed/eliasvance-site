@@ -64,7 +64,8 @@ def e(s): return html.escape(s, quote=True)
 FORM='<form class="signup" action="https://app.kit.com/forms/10266554/subscriptions" method="post" onsubmit="return evSub(this)"><input type="email" name="email_address" placeholder="Your email address" required aria-label="Email address"><button class="btn" type="submit">Send me the free story</button><p class="fine">Free. No spam. Unsubscribe any time.</p><p class="ok" hidden>Almost there! Check your inbox and click the confirmation link to get your story.</p></form>'
 JS="<script>function evSub(f){var b=f.querySelector('button');b.disabled=true;fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;f.querySelector('.ok').hidden=false;f.querySelector('input').hidden=true;b.hidden=true;}).catch(function(){f.onsubmit=null;f.submit();});return false;}</script>"
 CSS=open('tools/style.css').read()
-def page(title, desc, body, path, img=PHOTO, depth=0):
+OG_DEFAULT=SITE+'/og-default.jpg'
+def page(title, desc, body, path, img=OG_DEFAULT, depth=0):
     pre='../'*depth
     nav=f'''<header class="top"><a class="brand" href="{pre or './'}">Elias Vance</a><nav><a href="{pre}#novels">Novels</a><a href="{pre}#other">Nonfiction</a><a href="{pre}#about">About</a><a href="{pre}free-story/">Free story</a></nav></header>'''
     foot=f'''<footer><p>&copy; 2026 Elias Vance</p><p class="links">{' '.join(f'<a href="{u}" rel="me noopener" target="_blank">{n}</a>' for n,u in LINKS)}</p></footer>'''
