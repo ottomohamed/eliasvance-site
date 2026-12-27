@@ -1,12 +1,36 @@
 import os, json, html
 OUT='.'
 SITE='https://www.mejorpuja.com'
-IMG=lambda i,s=600: f'https://m.media-amazon.com/images/I/{i}._SL{s}_.jpg'
+def IMG(i,s=600):
+    if i.startswith('L:'): return '/covers/'+i[2:]+('-sm.jpg' if s<=600 else '.jpg')
+    if i.startswith('P:'): return f'https://m.media-amazon.com/images/P/{i[2:]}.01._SCLZZZZZZZ_.jpg'
+    return f'https://m.media-amazon.com/images/I/{i}._SL{s}_.jpg'
 PHOTO='https://m.media-amazon.com/images/S/amzn-author-media-prod/ov76loelnhqmgj3sops4312srh._SY600_.jpg'
 AMZ_AUTHOR='https://www.amazon.com/author/eliasvance.mercadream1977'
 LINKS=[('Amazon',AMZ_AUTHOR),('Goodreads','https://www.goodreads.com/author/show/74191379.Elias_Vance'),('StoryGraph','https://app.thestorygraph.com/authors/95c194b2-7db1-4649-b9a6-10225fd33ee9'),('BookBub','https://www.bookbub.com/search/authors?search=Elias%20Vance'),('X','https://x.com/EliasVanceBooks')]
 B=[
 # slug, title, subtitle, asin, img, genre, cat, hook, extra
+('the-scorpion-never-disguises-itself','The Scorpion Never Disguises Itself','A Novel of Marriage, Murder and the Lies Only People Tell','B0HVPC2631','L:the-scorpion-never-disguises-itself','Psychological crime thriller','novel',
+ "A scorpion kills the way it lives, in the open. People are the ones who hide.",
+ "A camper is found dead in the Arizona desert with forty-four stings on his body. Detective Maren Hollis takes the case home to her husband, a university entomologist who can explain every one of them. Months later his mistress dies the same way, and there is no test on earth for scorpion venom in human tissue."),
+('emily','Emily','A Novel of Africa, Love and the Lions Who Kept Her','B0HX4ZPB6V','L:emily','Historical fiction','novel',
+ "It is not a story about being brave. She was scared nearly all the time, and she went anyway.",
+ "Prairie Hill, Kansas, 2004. Emily Sutton is supposed to marry the insurance man's son by Christmas. Nine days after a broke wildlife filmmaker walks into the lobby of the old Sunflower Theater she is his wife, and two years later she is raising the last cub of a poisoned pride on a mountain in northern Kenya."),
+('the-confession','The Confession','A Novel of Faith, Forbidden Love and the Secret He Could Never Tell','B0HX26MGYP','L:the-confession','Crime drama','novel',
+ "He could hear every word. He could never use one.",
+ "Every Saturday at twenty minutes to five the same woman kneels in Father Gabriel Brennan's confessional. She has taken $412,000 from the men who run drugs through Charleston's shrimp docks, she has given most of it to dying children, and she is not sorry. The seal of confession means Gabriel cannot let one word of it change anything he does."),
+('my-beloved-criminal','My Beloved Criminal','A Novel Inspired by True Events','B0HVY53NTW','P:B0HVY53NTW','Historical crime','novel',
+ "He stole my heart, honey. And he never gave it back.",
+ "Chicago, 1933. Rose Lachance checks coats at a nightclub on North Clark Street until a polite, funny stranger leaves her a tip she will never forget. His real name is Johnny Calder, and he is the most wanted man in America. Thirty-six years later a young reporter drives north through the snow to ask her what really happened."),
+('tamara-house','Tamara House','A Novel of Power, Secrets and the Woman Who Kept the Book','B0HTKJ5F7F','P:B0HTKJ5F7F','Historical saga','novel',
+ "They called it Tamara House. Nobody said the name too loudly.",
+ "Left at a New Jersey orphanage in 1944, Tamara grew up on three rules: nothing is free, make them need you, never love. From a Victorian house on the hill above the river she learned what every powerful man in the county wanted, and she wrote all of it down. On a November night in 1980 the house burned to the ground."),
+('we-regret-the-delay','We Regret the Delay','A Novel of First Love and a Letter Lost for Fifty Years','B0HV2V3JRF','P:B0HV2V3JRF','Love story','novel',
+ "A love letter lost for fifty years. A lifetime spent waiting for an answer.",
+ "In a warehouse outside Atlanta, postal clerk Owen Marsh opens a water-stained envelope that was never delivered. Inside is a letter from 1977: a college boy promising to wait for a girl on the top step of a bandstand in a small Ohio town. She never read it, and Owen has a call of his own that he never made."),
+('the-sacred-number-7','The Sacred Number 7','A Religious Conspiracy Thriller of Ancient Secrets','B0HV2BTDCB','P:B0HV2BTDCB','Conspiracy thriller','novel',
+ "Seven doors. Six are locked. The seventh opens inward.",
+ "Daniel Reed taught high school physics until a recurring dream and a promise made at his mother's deathbed turned him into the man ten million people watch. A stranger signing himself the Codebreaker is paying him to chase the number seven, from a sealed chamber beneath the Great Pyramid to a rabbi's house in Jerusalem. Everywhere Daniel goes, someone dies."),
 ('eva-braun','Eva Braun','The Beauty and the Beast: A Love Story in the Shadow of Hitler','B0HQQGPH95','81HgFx+pcGL','Historical fiction','novel',
  "Munich, 1929. A seventeen-year-old girl works quietly in a photography studio. Sixteen years later she will die in a bunker beneath a burning Berlin, the bride of the most hated man in history.",
  "A historical and psychological novel that reimagines the life of Eva Braun: the girl, the illusions, and the choices that led her to the heart of the deadliest regime the world has known."),
@@ -90,7 +114,7 @@ body=f'''<section class="hero"><div class="hero-in"><div class="hero-txt"><p cla
 <section id="other" class="wrap"><h2>Novels with a lesson</h2><p class="sublede">Stories that carry a method inside them: you follow the characters, and come away with tools for your own life.</p><div class="grid">{''.join(card(b) for b in other)}</div></section>
 <section id="about" class="about wrap"><img src="{PHOTO}" alt="Elias Vance, author photo"><div><h2>About Elias</h2>
 <p>Elias Vance writes novels about the moments when ordinary lives collide with history, power, and the people we thought we knew.</p>
-<p>His books range from historical fiction (<em>Eva Braun</em>, <em>Polisario</em>, <em>The Ring and the Ledger</em>) and near-future thrillers (<em>2030</em>, <em>The New Homeland</em>) to romantic suspense (<em>DECODED</em>) and dark, character-driven stories of love and secrets (<em>A Letter from a Stranger</em>, <em>The Flower Seller</em>). Whatever the setting, his stories return to the same questions: what we owe the people we love, and what we are willing to hide from them.</p></div></section>
+<p>His books range from historical fiction (<em>Eva Braun</em>, <em>Emily</em>, <em>Tamara House</em>, <em>My Beloved Criminal</em>, <em>Polisario</em>) and near-future thrillers (<em>2030</em>, <em>The New Homeland</em>) to crime and psychological suspense (<em>The Scorpion Never Disguises Itself</em>, <em>The Confession</em>, <em>A Letter from a Stranger</em>, <em>The Flower Seller</em>) and love stories told across decades (<em>We Regret the Delay</em>). Whatever the setting, his stories return to the same questions: what we owe the people we love, and what we are willing to hide from them.</p></div></section>
 <section id="follow" class="follow"><div class="wrap gift"><img src="gift/come-home-7k2q/come_home_cover.jpg" alt="Come Home, a free Eva Braun story"><div><h2>Get a free story</h2><p><em>Come Home</em>: Munich, May 1945. Eva Braun’s sister waits for news from Berlin. A short story you won’t find anywhere else, free when you join my readers’ list. You’ll also hear first about new novels and sales.</p>{FORM}</div></div><div class="wrap"><p style="margin-top:36px">Or follow Elias here:</p>
 <p class="pills">{''.join(f'<a href="{u}" target="_blank" rel="me noopener">{n}</a>' for n,u in LINKS)}</p></div></section>
 <script type="application/ld+json">{json.dumps(schema)}</script>{JS}'''
