@@ -99,7 +99,7 @@ def page(title, desc, body, path, img=OG_DEFAULT, depth=0):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}style.css"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
-</head><body>{nav}{body}{foot}</body></html>'''
+</head><body>{nav}{body}{foot}<script defer src="/_vercel/insights/script.js"></script></body></html>'''
 def card(b):
     slug,t,sub,asin,img,genre=b[:6]
     return f'''<a class="card" href="books/{slug}/"><img loading="lazy" src="{IMG(img,500)}" alt="{e(t)} by Elias Vance, book cover"><span class="genre">{e(genre)}</span><h3>{e(t)}</h3><p>{e(b[7])}</p></a>'''
